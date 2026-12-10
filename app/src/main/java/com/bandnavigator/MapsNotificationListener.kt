@@ -78,7 +78,6 @@ class MapsNotificationListener : NotificationListenerService() {
             .setOnlyAlertOnce(true)
             .setOngoing(true)
             .setAutoCancel(false)
-            .setSilent(true)
             .build()
 
         // Reuse one fixed ID: each Maps update replaces this card instead of
@@ -90,7 +89,7 @@ class MapsNotificationListener : NotificationListenerService() {
         if (sbn.packageName != GOOGLE_MAPS_PACKAGE) return
         if (activeMapsNotificationKey == sbn.key) {
             activeMapsNotificationKey = null
-            getSystemService(Context.NOTIFICATION_SERVICE, NotificationManager::class.java)
+            (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager)
                 .cancel(forwardedNotificationId)
         }
     }
