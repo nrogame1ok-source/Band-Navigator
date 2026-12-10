@@ -3,6 +3,7 @@ package com.bandnavigator
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.graphics.Bitmap
 import android.os.Build
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
@@ -40,8 +41,19 @@ class MapsNotificationListener : NotificationListenerService() {
             .take(220)
 
         if (content.isBlank()) return
+
+        // Some Maps notification versions expose a preview image in EXTRA_PICTURE.
+        // Forward it when present; custom RemoteViews content is not directly readable
+        // by NotificationListenerService, so the turn arrow may not be available here.
+        val mapsPicture = try {
+            @Suppress("DEPRECATION")
+            extras.getParcelable<Bitmap>(Notification.EXTRA_PICTURE)
+        } catch (_: Exception) {
+            null
+        }
+
         val manager = getSystemService(NotificationManager::class.java)
-        val forwarded = if (Build.VERSION.SDK_INT >= 26) {
+        val builder = if (Build.VERSION.SDK_INT >= 26) {
             Notification.Builder(this, channelId)
         } else {
             @Suppress("DEPRECATION")
@@ -49,14 +61,22 @@ class MapsNotificationListener : NotificationListenerService() {
         }.setSmallIcon(android.R.drawable.ic_dialog_map)
             .setContentTitle("ĐANG DẪN ĐƯỜNG")
             .setContentText(content.replace('\n', ' '))
-            .setStyle(Notification.BigTextStyle().bigText(content))
             .setCategory(Notification.CATEGORY_NAVIGATION)
             .setPriority(Notification.PRIORITY_HIGH)
             .setOnlyAlertOnce(true)
             .setAutoCancel(false)
-            .build()
 
-        manager.notify(1101, forwarded)
+        if (mapsPicture != null) {
+            builder.setStyle(
+                Notification.BigPictureStyle()
+                    .bigPicture(mapsPicture)
+                    .setSummaryText(content)
+            )
+        } else {
+            builder.setStyle(Notification.BigTextStyle().bigText(content))
+        }
+
+        manager.notify(1101, builder.build())
     }
 
     override fun onNotificationRemoved(sbn: StatusBarNotification) {
