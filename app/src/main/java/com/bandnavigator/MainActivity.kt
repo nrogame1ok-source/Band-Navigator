@@ -61,7 +61,7 @@ class MainActivity : Activity() {
             }
         }
         val note = TextView(this).apply {
-            text = "Cách dùng: cấp quyền cho Band Navigator tại màn hình hệ thống, sau đó vào Huawei Health và bật thông báo của Band Navigator cho vòng tay.\n\nBản thử nghiệm chỉ chuyển tiếp nội dung Google Maps gửi qua thông báo; không vẽ bản đồ lên vòng tay."
+            text = "Cách dùng: cấp quyền đọc thông báo cho Band Navigator, sau đó bật thông báo Band Navigator trong Huawei Health.\n\nỨng dụng chỉ giữ MỘT thẻ điều hướng im lặng và cập nhật thẻ đó khi Google Maps đổi chỉ dẫn. Không gửi ảnh bản đồ, không tạo chuỗi thông báo mới. Nội dung hiển thị phụ thuộc dữ liệu Google Maps và cách Huawei Health đồng bộ với Band 11."
             textSize = 13f
             setTextColor(0xFF999999.toInt())
             setPadding(0, 26, 0, 0)
