@@ -20,7 +20,7 @@ class MapsNotificationListener : NotificationListenerService() {
             val channel = NotificationChannel(
                 channelId,
                 "Điều hướng (im lặng)",
-                NotificationManager.IMPORTANCE_LOW
+                NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
                 description = "Một thẻ điều hướng duy nhất, cập nhật nội dung và không rung."
                 setShowBadge(false)
@@ -69,7 +69,7 @@ class MapsNotificationListener : NotificationListenerService() {
         }
 
         val notification = builder
-            .setSmallIcon(android.R.drawable.ic_dialog_map)
+            .setSmallIcon(android.R.drawable.ic_menu_directions)
             .setContentTitle("ĐIỀU HƯỚNG")
             .setContentText(details)
             .setStyle(Notification.BigTextStyle().bigText(details))
